@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pathfinder demo: Henry Solberg</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500&family=Space+Mono&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../demos/demo.css" />
+</head>
+<body>
+<div id="stars"></div>
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Henry Solberg · milkshakeiii</span>
+    <h1>Pathfinder demo</h1>
+  </header>
+  <main>
+  <ol class="tracks">
+    <li class="track" data-src="../audio/demos/posthistory.mp3" data-dur="436" data-title="Posthistory">
+      <button class="row" type="button" aria-label="Play Posthistory">
+        <span class="btn" aria-hidden="true"><svg class="play-i" viewBox="0 0 16 16" fill="currentColor"><path d="M3 1.5v13l11-6.5z"/></svg><svg class="pause-i" viewBox="0 0 16 16" fill="currentColor"><rect x="2.5" y="1.5" width="4" height="13"/><rect x="9.5" y="1.5" width="4" height="13"/></svg></span>
+        <span class="title">Posthistory</span>
+        <span class="time">7:16</span>
+      </button>
+      <input class="seek" type="range" min="0" max="436" value="0" step="1" aria-label="Position in Posthistory">
+      <p class="err" aria-live="polite"></p>
+      <noscript><p><a href="../audio/demos/posthistory.mp3">Listen</a></p></noscript>
+    </li>
+    <li class="track" data-src="../audio/demos/twen-dew-collector.mp3" data-dur="288" data-title="Twen, Dew Collector">
+      <button class="row" type="button" aria-label="Play Twen, Dew Collector">
+        <span class="btn" aria-hidden="true"><svg class="play-i" viewBox="0 0 16 16" fill="currentColor"><path d="M3 1.5v13l11-6.5z"/></svg><svg class="pause-i" viewBox="0 0 16 16" fill="currentColor"><rect x="2.5" y="1.5" width="4" height="13"/><rect x="9.5" y="1.5" width="4" height="13"/></svg></span>
+        <span class="title">Twen, Dew Collector</span>
+        <span class="time">4:48</span>
+      </button>
+      <input class="seek" type="range" min="0" max="288" value="0" step="1" aria-label="Position in Twen, Dew Collector">
+      <p class="err" aria-live="polite"></p>
+      <noscript><p><a href="../audio/demos/twen-dew-collector.mp3">Listen</a></p></noscript>
+    </li>
+    <li class="track" data-src="../audio/worlds/marvelous.mp3" data-dur="289" data-title="The Corner of Maple St. and the Future">
+      <button class="row" type="button" aria-label="Play The Corner of Maple St. and the Future">
+        <span class="btn" aria-hidden="true"><svg class="play-i" viewBox="0 0 16 16" fill="currentColor"><path d="M3 1.5v13l11-6.5z"/></svg><svg class="pause-i" viewBox="0 0 16 16" fill="currentColor"><rect x="2.5" y="1.5" width="4" height="13"/><rect x="9.5" y="1.5" width="4" height="13"/></svg></span>
+        <span class="title">The Corner of Maple St. and the Future</span>
+        <span class="time">4:49</span>
+      </button>
+      <input class="seek" type="range" min="0" max="289" value="0" step="1" aria-label="Position in The Corner of Maple St. and the Future">
+      <p class="err" aria-live="polite"></p>
+      <noscript><p><a href="../audio/worlds/marvelous.mp3">Listen</a></p></noscript>
+    </li>
+    <li class="track" data-src="../audio/demos/look-beyond.mp3" data-dur="264" data-title="Look Beyond">
+      <button class="row" type="button" aria-label="Play Look Beyond">
+        <span class="btn" aria-hidden="true"><svg class="play-i" viewBox="0 0 16 16" fill="currentColor"><path d="M3 1.5v13l11-6.5z"/></svg><svg class="pause-i" viewBox="0 0 16 16" fill="currentColor"><rect x="2.5" y="1.5" width="4" height="13"/><rect x="9.5" y="1.5" width="4" height="13"/></svg></span>
+        <span class="title">Look Beyond</span>
+        <span class="time">4:24</span>
+      </button>
+      <input class="seek" type="range" min="0" max="264" value="0" step="1" aria-label="Position in Look Beyond">
+      <p class="err" aria-live="polite"></p>
+      <noscript><p><a href="../audio/demos/look-beyond.mp3">Listen</a></p></noscript>
+    </li>
+  </ol>
+  <div class="contact">
+    <a class="mail" href="mailto:henry.j.solberg@gmail.com">henry.j.solberg@gmail.com</a>
+    <a class="other" href="../starfinder/">Starfinder demo →</a>
+  </div>
+  </main>
+  <footer>
+    <span>© <span id="yr">2026</span> Henry Solberg</span>
+    <span>No AI in my music anywhere.</span>
+    <span>Not affiliated with Paizo.</span>
+  </footer>
+</div>
+<script src="../demos/demo.js"></script>
+</body>
+</html>

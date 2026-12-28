@@ -48,3 +48,10 @@ files; seeking works on GitHub Pages.)
   ```
 
   then update that world's `data-track` and `data-dur`.
+
+## Demo pages
+
+`pathfinder/` and `starfinder/` are short track lists to link from posts. They
+share `demos/demo.css` and `demos/demo.js`, and show no cover art on purpose.
+Each track is an `<li class="track">` with `data-src`, `data-dur` (seconds) and
+`data-title`; the MP3s are in `audio/demos/`.
