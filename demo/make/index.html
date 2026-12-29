@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex" />
+<title>Demo link maker: Henry Solberg</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500&family=Space+Mono&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../demos/demo.css" />
+<style>
+  header{padding:48px 0 28px}
+  h1{font-size:clamp(2rem,8vw,3rem)}
+  label,h2{display:block;font-size:1rem;font-weight:500;color:#fff;margin-bottom:10px}
+  h2{margin:32px 0 10px}
+  #name{width:100%;padding:13px 14px;font:inherit;font-size:1.05rem;color:#fff;
+    background:#0a0f1e;border:1px solid var(--line);border-radius:8px}
+  .pick{display:grid;grid-template-columns:30px 1fr auto;gap:14px;align-items:center;width:100%;
+    padding:13px 0;text-align:left;background:transparent;border:0;color:inherit;font:inherit;cursor:pointer}
+  .num{width:30px;height:30px;border-radius:50%;border:1px solid var(--dim);display:grid;place-items:center;
+    font-family:"Space Mono",monospace;font-size:.82rem;color:var(--void)}
+  .pick[aria-pressed=true] .num{background:var(--signal);border-color:var(--signal)}
+  .pick[aria-pressed=true] .title{color:var(--signal)}
+  .out{position:sticky;bottom:0;margin:0 -24px;padding:16px 24px 20px;
+    background:#0a0f1e;border-top:1px solid var(--line)}
+  #link{font-family:"Space Mono",monospace;font-size:.8rem;line-height:1.5;overflow-wrap:anywhere;
+    -webkit-user-select:all;user-select:all}
+  .acts{display:flex;gap:12px;margin-top:14px}
+  .acts>*{flex:1;padding:12px;border-radius:8px;font:inherit;text-align:center;text-decoration:none;cursor:pointer;
+    border:1px solid var(--signal);background:transparent;color:var(--signal)}
+  #copy{background:var(--signal);color:var(--void);font-weight:500}
+  .acts[hidden]{display:none}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+<div class="wrap">
+  <header><h1>Demo link maker</h1></header>
+  <main>
+    <label for="name">Who is it for?</label>
+    <input id="name" type="text" maxlength="40" autocomplete="off" placeholder="Leave empty for just “Demo”" />
+    <h2>Tap tracks in the order you want them</h2>
+    <ol class="tracks"></ol>
+    <div class="out">
+      <p id="link" aria-live="polite"></p>
+      <div class="acts" hidden>
+        <button id="copy" type="button">Copy link</button>
+        <a id="open" target="_blank" rel="noopener">Open page</a>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="../../demos/tracks.js"></script>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);},list=document.querySelector('.tracks'),picked=[],btns={},timer;
+  function url(){
+    var n=DEMO.cleanName($('name').value);
+    n=encodeURIComponent(n).replace(/['()!*]/g,function(c){return'%'+c.charCodeAt(0).toString(16).toUpperCase();}).replace(/%20/g,'+');
+    return location.origin+'/demo/?'+(n?'for='+n+'&':'')+'tracks='+picked.join(',');
+  }
+  function draw(){
+    DEMO.tracks.forEach(function(t){
+      var i=picked.indexOf(t.id),b=btns[t.id];
+      b.setAttribute('aria-pressed',i>=0);
+      b.querySelector('.num').textContent=i>=0?i+1:'';
+    });
+    document.querySelector('.acts').hidden=!picked.length;
+    $('link').textContent=picked.length?url():'Your link will show up here.';
+    if(picked.length)$('open').href=url();
+    clearTimeout(timer);$('copy').textContent='Copy link';
+  }
+  DEMO.tracks.forEach(function(t){
+    var li=document.createElement('li'),b=document.createElement('button');
+    li.className='track';b.type='button';b.className='pick';
+    ['num','title','time'].forEach(function(c){var s=document.createElement('span');s.className=c;b.appendChild(s);});
+    b.querySelector('.title').textContent=t.title;
+    b.querySelector('.time').textContent=DEMO.time(t.dur);
+    b.addEventListener('click',function(){
+      var i=picked.indexOf(t.id);
+      if(i>=0)picked.splice(i,1);else picked.push(t.id);
+      draw();
+    });
+    btns[t.id]=b;li.appendChild(b);list.appendChild(li);
+  });
+  $('name').addEventListener('input',draw);
+  $('copy').addEventListener('click',function(){
+    function done(m){$('copy').textContent=m;timer=setTimeout(function(){$('copy').textContent='Copy link';},2000);}
+    function fallback(){
+      var r=document.createRange();r.selectNodeContents($('link'));
+      var s=getSelection();s.removeAllRanges();s.addRange(r);
+      var ok=false;try{ok=document.execCommand('copy');}catch(e){}
+      done(ok?'Copied':'Press and hold the link');
+    }
+    if(navigator.clipboard)navigator.clipboard.writeText(url()).then(function(){done('Copied');},fallback);
+    else fallback();
+  });
+  draw();
+})();
+</script>
+</body>
+</html>

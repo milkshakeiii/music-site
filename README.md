@@ -55,3 +55,11 @@ files; seeking works on GitHub Pages.)
 share `demos/demo.css` and `demos/demo.js`, and show no cover art on purpose.
 Each track is an `<li class="track">` with `data-src`, `data-dur` (seconds) and
 `data-title`; the MP3s are in `audio/demos/`.
+
+### Custom demo pages
+
+`demo/` builds itself from the link: `/demo/?for=Blackhaven&tracks=bottom,relay,beta`
+shows "Demo for Blackhaven" with those tracks in that order. With no valid tracks
+in the link it shows all of them. `demo/make/` is a small page for making these
+links. To add a track, put the MP3 in `audio/demos/` and add a line to
+`demos/tracks.js`; don't rename an `id` that is already in a sent link.

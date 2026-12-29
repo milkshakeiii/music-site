@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex" />
+<title>Demo: Henry Solberg</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500&family=Space+Mono&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../demos/demo.css" />
+</head>
+<body>
+<div id="stars"></div>
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Henry Solberg · milkshakeiii</span>
+    <h1>Demo</h1>
+  </header>
+  <main>
+  <ol class="tracks"></ol>
+  <noscript><p>This page needs JavaScript to play the tracks.</p></noscript>
+  <template id="row">
+    <li class="track">
+      <button class="row" type="button">
+        <span class="btn" aria-hidden="true"><svg class="play-i" viewBox="0 0 16 16" fill="currentColor"><path d="M3 1.5v13l11-6.5z"/></svg><svg class="pause-i" viewBox="0 0 16 16" fill="currentColor"><rect x="2.5" y="1.5" width="4" height="13"/><rect x="9.5" y="1.5" width="4" height="13"/></svg></span>
+        <span class="title"></span>
+        <span class="time"></span>
+      </button>
+      <input class="seek" type="range" min="0" value="0" step="1">
+      <p class="err" aria-live="polite"></p>
+    </li>
+  </template>
+  <div class="contact">
+    <a class="mail" href="mailto:henry.j.solberg@gmail.com">henry.j.solberg@gmail.com</a>
+  </div>
+  </main>
+  <footer>
+    <span>© <span id="yr">2026</span> Henry Solberg</span>
+    <span>No AI in my music anywhere.</span>
+  </footer>
+</div>
+<script src="../demos/tracks.js"></script>
+<script src="../demos/custom.js"></script>
+<script src="../demos/demo.js"></script>
+</body>
+</html>

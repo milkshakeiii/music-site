@@ -22,7 +22,7 @@ header{padding:88px 0 44px}
   display:block;margin-bottom:22px;color:var(--dim);
   font-family:"Space Mono",monospace;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;
 }
-h1{font-weight:500;font-size:clamp(2.4rem,9vw,4rem);line-height:1.05;letter-spacing:-.02em;color:#fff}
+h1{font-weight:500;font-size:clamp(2.4rem,9vw,4rem);line-height:1.05;letter-spacing:-.02em;color:#fff;overflow-wrap:anywhere}
 
 .tracks{list-style:none;border-top:1px solid var(--line)}
 .track{border-bottom:1px solid var(--line)}
